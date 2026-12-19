@@ -1,7 +1,9 @@
 # Superstore Sales Analysis – Excel Dashboard
 
-End-to-end Excel analytics project on the classic Superstore retail dataset (US, 2015–2018).  
+End-to-end Excel analytics project on the classic Superstore retail dataset (US, 2015–2018).
 Cleaned 10,800 raw rows → interactive dashboard tracking **$2.30M sales** and **12.5% profit margin**.
+
+> **Note:** Public sample dataset used for learning purposes, not a real company's data. Delivery targets on the Lookups sheet are my own assumptions.
 
 ![Dashboard Preview](Dashboard_Preview.png)
 
@@ -28,6 +30,15 @@ Where does the retail chain make and lose money — by product, region, customer
 
 ---
 
+## Recommendations
+
+1. **Cap discounts at 40%.** Every order line above this level loses money (–$99.6K in total).
+2. **Review pricing on Tables, Bookcases and Supplies.** These sub-categories are loss-making.
+3. **Investigate the Central region.** Its 7.9% margin is well below West (14.9%).
+4. **Protect top customers.** The top 20% of customers drive about 48% of sales, so retention matters more than acquisition.
+
+---
+
 ## Project Structure
 
 | Sheet | Purpose |
@@ -43,9 +54,24 @@ Where does the retail chain make and lose money — by product, region, customer
 
 ---
 
-## Excel Skills Demonstrated
+## Data Cleaning Summary
 
-- **Data Cleaning**: Text-to-date/number conversion, TRIM, leading-zero restore, missing-value handling, blank/dupe removal, returns table separation, full reconciliation
+| Issue in raw file | Fix |
+|-------------------|-----|
+| Returns table appended below sales data (800 rows) | Moved to its own sheet, de-duplicated to 296 unique orders |
+| 6 empty records | Removed |
+| Order dates and numbers stored as text | Converted to real dates and numbers |
+| 11 missing postal codes (all Burlington, VT) | Filled with 05401 |
+| 438 postal codes missing leading zero | Restored to 5 digits |
+| Reconciliation | Raw rows = returns + blanks + clean rows (10,800 = 800 + 6 + 9,994) |
+
+---
+
+## Tools & Excel Skills
+
+**Tools:** Microsoft Excel (Tables, formulas, data validation, charts)
+
+- **Data Cleaning**: Text-to-date/number conversion, TRIM, leading-zero restore, missing-value handling, blank/duplicate checks, returns table separation, full reconciliation
 - **Formulas**: `SUMIFS`, `COUNTIFS`, `AVERAGEIFS`, `MINIFS`/`MAXIFS`, `SUMPRODUCT`, `RANK`, `LARGE`, `IF`/`AND`/`IFERROR`, `YEAR`/`MONTH`/`TEXT`
 - **Lookups**: Exact & approximate `VLOOKUP`, two-way `INDEX/MATCH`, dynamic customer search
 - **Dashboard**: Data-validation drop-downs, dynamic KPIs, Top-N ranking with formulas, consistent colour system
@@ -55,13 +81,13 @@ Where does the retail chain make and lose money — by product, region, customer
 
 ## How to Explore
 
-1. Open `Superstore_Sales_Analysis_Excel_Project.xlsx`
+1. Download and open `Superstore_Sales_Analysis_Excel_Project.xlsx` in Excel
 2. Go to the **Dashboard** sheet
 3. Click the yellow **Year** or **Region** cells (top-right) and choose a value — all KPIs and charts update instantly
 4. Explore **Customer_Lookup** to search any customer
 5. Review **Cleaning_Log** to see the full data-quality trail
 
-> Tip: Want a native PivotTable?  
+> Tip: Want a native PivotTable?
 > Select any cell in `Clean_Data` → Insert → PivotTable → use `tblSales`.
 
 ---
@@ -72,11 +98,8 @@ Where does the retail chain make and lose money — by product, region, customer
 - `superstore_raw.csv` – Original downloaded data
 - `superstore_cleaned.csv` – Cleaned data (matches Clean_Data sheet)
 - `Dashboard_Preview.png` – Dashboard screenshot
-- `Project_Guide.md` – Detailed walkthrough & interview prep
 
 ---
 
 ## Dataset Source
 Public Superstore sample dataset: [leonism/sample-superstore](https://github.com/leonism/sample-superstore)
-
----
